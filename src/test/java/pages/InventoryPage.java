@@ -8,6 +8,7 @@ package pages;
 import io.qameta.allure.Allure;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
@@ -86,8 +87,12 @@ public class InventoryPage {
      */
     public void logout(){
         Allure.step("Выход из аккаунта");
-        driver.findElement(menuButton).click();
-        driver.findElement(logout).click();
+
+        WebElement menu = wait.until(ExpectedConditions.elementToBeClickable(menuButton));
+        menu.click();
+
+        WebElement logoutButton = wait.until(ExpectedConditions.elementToBeClickable(logout));
+        logoutButton.click();
     }
 
     /*
@@ -96,6 +101,7 @@ public class InventoryPage {
 
      */
     public String getTitle(){
+        wait.until(ExpectedConditions.visibilityOfElementLocated(title));
         return driver.findElement(title).getText();
     }
 

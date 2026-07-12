@@ -16,6 +16,7 @@ public class CheckoutPage {
     private By  postalCodeField = By.id("postal-code");
     private By continueButton = By.id("continue");
     private By finishButton = By.id("finish");
+    private By cancelButton = By.id("cancel");
 
     public CheckoutPage(WebDriver driver, WebDriverWait wait){
         this.driver = driver;
@@ -45,5 +46,15 @@ public class CheckoutPage {
         Allure.step("Завершение заказа");
         wait.until(ExpectedConditions.elementToBeClickable(finishButton));
         driver.findElement(finishButton).click();
+    }
+    /*
+
+     * Отмена оформления заказа.
+
+     */
+    public void cancelCheckout(){
+        Allure.step("Отмена оформления заказа");
+        wait.until(ExpectedConditions.elementToBeClickable(cancelButton));
+        driver.findElement(cancelButton).click();
     }
 }
